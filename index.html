@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Description to Image</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Description → Image</h1>
+      <p class="subtitle">Type a description, get an AI-generated image. Powered by the OpenAI Images API, called directly from your browser.</p>
+    </header>
+
+    <section class="card">
+      <label for="apiKey">OpenAI API key</label>
+      <div class="key-row">
+        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off">
+        <button type="button" id="toggleKeyVisibility" class="ghost-btn" aria-label="Show or hide API key">Show</button>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="rememberKey">
+        Remember key on this device (stored in localStorage only)
+      </label>
+      <p class="hint">
+        Your key is used only to call OpenAI's API directly from your browser. It is never sent anywhere else.
+        Get a key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">platform.openai.com/api-keys</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <label for="prompt">Description</label>
+      <textarea id="prompt" rows="4" placeholder="A watercolor painting of a fox in autumn leaves"></textarea>
+
+      <div class="options-row">
+        <div class="option">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="gpt-image-1">gpt-image-1</option>
+            <option value="dall-e-3">dall-e-3</option>
+            <option value="dall-e-2">dall-e-2</option>
+          </select>
+        </div>
+        <div class="option">
+          <label for="size">Size</label>
+          <select id="size">
+            <option value="1024x1024">1024x1024</option>
+            <option value="1024x1792">1024x1792 (portrait)</option>
+            <option value="1792x1024">1792x1024 (landscape)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" id="generateBtn" class="primary-btn">Generate image</button>
+    </section>
+
+    <div id="errorBanner" class="error-banner" hidden></div>
+
+    <section id="resultSection" class="card result-card" hidden>
+      <div id="spinner" class="spinner" hidden></div>
+      <img id="resultImage" alt="Generated image" hidden>
+      <a id="downloadLink" class="primary-btn download-btn" download="generated-image.png" hidden>Download image</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
